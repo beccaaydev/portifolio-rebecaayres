@@ -1,0 +1,26 @@
+:root{
+--font-heading:"Plus Jakarta Sans","Outfit",system-ui,sans-serif;
+--font-body:"DM Sans",system-ui,sans-serif;
+
+--text-display-size:56px;--text-display-lh:1.08;--text-display-ls:-0.03em;--text-display-weight:800;
+--text-h1-size:44px;--text-h1-lh:1.12;--text-h1-ls:-0.025em;--text-h1-weight:700;
+--text-h2-size:32px;--text-h2-lh:1.20;--text-h2-ls:-0.02em;--text-h2-weight:700;
+--text-h3-size:22px;--text-h3-lh:1.30;--text-h3-ls:-0.01em;--text-h3-weight:600;
+--text-body-lg-size:18px;--text-body-lg-lh:1.55;
+--text-body-size:16px;--text-body-lh:1.60;
+--text-ui-label-size:14px;--text-ui-label-lh:1.00;--text-ui-label-ls:0.01em;--text-ui-label-weight:500;
+--text-caption-size:12px;--text-caption-lh:1.40;--text-caption-ls:0.02em;--text-caption-weight:500;
+
+/* Shorthands */
+--text-display:var(--text-display-weight) var(--text-display-size)/var(--text-display-lh) var(--font-heading);
+--text-h1:var(--text-h1-weight) var(--text-h1-size)/var(--text-h1-lh) var(--font-heading);
+--text-h2:var(--text-h2-weight) var(--text-h2-size)/var(--text-h2-lh) var(--font-heading);
+--text-h3:var(--text-h3-weight) var(--text-h3-size)/var(--text-h3-lh) var(--font-heading);
+--text-body-lg:400 var(--text-body-lg-size)/var(--text-body-lg-lh) var(--font-body);
+--text-body:400 var(--text-body-size)/var(--text-body-lh) var(--font-body);
+--text-ui-label:500 var(--text-ui-label-size)/var(--text-ui-label-lh) var(--font-body);
+--text-caption:500 var(--text-caption-size)/var(--text-caption-lh) var(--font-body);
+}
+@media (max-width:768px){:root{
+--text-display-size:38px;--text-h1-size:32px;--text-h2-size:26px;--text-h3-size:20px;--text-body-lg-size:16px;--text-body-size:15px;
+}}

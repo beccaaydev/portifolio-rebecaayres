@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Política de privacidade | Rebeca Ayres</title>
+<meta name="description" content="Como o site da Rebeca Ayres trata os dados enviados pelo formulário de contato.">
+<link rel="stylesheet" href="design-system/tokens/fonts.css">
+<link rel="stylesheet" href="design-system/tokens/colors.css">
+<link rel="stylesheet" href="design-system/tokens/typography.css">
+<link rel="stylesheet" href="design-system/tokens/spacing.css">
+<link rel="stylesheet" href="design-system/tokens/shape.css">
+<link rel="stylesheet" href="design-system/tokens/motion.css">
+<link rel="stylesheet" href="design-system/tokens/base.css">
+<link rel="stylesheet" href="design-system/styles.css">
+<link rel="icon" type="image/svg+xml" href="assets/logos/logo-obsidian.svg">
+<link rel="stylesheet" href="css/portfolio.css?v=4">
+<style>
+.pv{max-width:760px;margin:0 auto;padding:72px 0 112px;display:flex;flex-direction:column;gap:40px}
+.pv-head{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.pv-head h1{margin:0}
+.pv-head p{margin:0;color:var(--obsidian-soft)}
+.pv-card{background:var(--white);border:var(--border-ink);border-radius:var(--radius-lg,28px);box-shadow:6px 6px 0 var(--obsidian);padding:40px;display:flex;flex-direction:column;gap:32px}
+.pv-card section{display:flex;flex-direction:column;gap:10px}
+.pv-card h2{margin:0;font:700 22px/1.25 var(--font-heading);letter-spacing:-.01em;display:flex;gap:12px;align-items:center}
+.pv-card h2 span{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--lavender);font-size:14px;flex:none}
+.pv-card p,.pv-card li{margin:0;font:var(--text-body);text-wrap:pretty}
+.pv-card ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.pv-card a{color:var(--obsidian);text-decoration:underline;text-underline-offset:3px}
+.pv-card a:hover{color:var(--cherry)}
+.pv-back{display:flex;gap:12px;flex-wrap:wrap}
+@media (max-width:767px){.pv{padding:48px 0 80px}.pv-card{padding:24px}}
+</style>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="design-system/_ds_bundle.js"></script>
+<script src="js/image-slot.js"></script>
+<script src="js/monogram.js"></script>
+<script src="js/assembly.js"></script>
+<script src="js/copy-email.js"></script>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel" src="components/sections-top.jsx"></script>
+<script type="text/babel" src="components/sections-bottom.jsx"></script>
+<script type="text/babel">
+const {Button:PB,Icon:PI,Badge:PBd}=window.RebecaDesignSystem_a9aad4;
+const MAIL='rvitayres@gmail.com';
+function PrivacyApp(){
+  const S=[
+    ['Quais dados eu recebo',<p>Só o que você escreve no formulário de contato: <b>nome</b>, <b>e-mail</b> e <b>mensagem</b>. Não uso cookies de rastreamento, anúncios nem ferramentas de análise de visitas.</p>],
+    ['Para que eu uso',<p>Para ler sua mensagem e te responder. Só isso. Não adiciono seu e-mail a listas, não envio newsletter e não uso seus dados para nenhuma outra finalidade.</p>],
+    ['Como a mensagem chega até mim',<p>O formulário usa o <a href="https://formsubmit.co" target="_blank" rel="noopener noreferrer">FormSubmit</a>, um serviço que encaminha o conteúdo direto para o meu e-mail pessoal. As mensagens ficam guardadas na minha caixa de entrada.</p>],
+    ['Com quem eu compartilho',<p>Com ninguém. Não vendo, não alugo e não repasso seus dados a terceiros.</p>],
+    ['Por quanto tempo eu guardo',<p>Enquanto fizer sentido para a nossa conversa. Se você pedir, eu apago antes.</p>],
+    ['Seus direitos',<><p>Pela Lei Geral de Proteção de Dados (LGPD), você pode a qualquer momento:</p><ul><li>saber quais dados seus eu tenho;</li><li>pedir para corrigir alguma informação;</li><li>pedir para apagar tudo.</li></ul><p>É só me escrever em <a href={'mailto:'+MAIL}>{MAIL}</a>. Respondo em até 2 dias úteis.</p></>],
+  ];
+  return <>
+    <a href="#main" className="sr-only">Pular para o conteúdo</a>
+    <Header active="" onCta={()=>{window.location.href='index.html#contato';}}/>
+    <main id="main" className="wrap">
+      <div className="pv">
+        <div className="pv-head">
+          <PBd tone="lime" outlined>Privacidade</PBd>
+          <h1 className="h1">Política de privacidade</h1>
+          <p className="lead">Este é um portfólio pessoal. Explico aqui, sem juridiquês, o que acontece com os dados que você me envia.</p>
+          <p style={{font:'var(--text-caption)'}}>Atualizada em dezembro de 2026</p>
+        </div>
+        <div className="pv-card">
+          {S.map(([t,c],i)=><section key={t} aria-labelledby={'pv'+i}><h2 id={'pv'+i}><span aria-hidden="true">{i+1}</span>{t}</h2>{c}</section>)}
+        </div>
+        <div className="pv-back">
+          <PB variant="primary" onClick={()=>{window.location.href='index.html';}} iconLeft={<PI name="arrow-left" size={18}/>}>Voltar ao início</PB>
+          <PB variant="secondary" onClick={e=>window.copyEmail(e)}>Copiar meu e-mail</PB>
+        </div>
+      </div>
+    </main>
+    <Footer/>
+  </>;
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<PrivacyApp/>);
+</script>
+</body>
+</html>

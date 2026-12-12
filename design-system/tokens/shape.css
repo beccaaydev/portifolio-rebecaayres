@@ -1,0 +1,14 @@
+:root{
+--radius-sm:16px;--radius-md:28px;--radius-lg:40px;--radius-pill:9999px;
+--border-width:2px;
+--border-ink:2px solid #262628; /* @kind other */
+--border-cream:2px solid #FFF6EE; /* @kind other */
+--shadow-none:none;
+--shadow-hard-xs:1px 1px 0px #262628;
+--shadow-hard-sm:3px 3px 0px #262628;
+--shadow-hard-sm-hover:5px 5px 0px #262628;
+--shadow-hard-md:6px 6px 0px #262628;
+--shadow-hard-md-hover:8px 8px 0px #262628;
+--shadow-hard-dark:6px 6px 0px #D6DC82;
+--shadow-hard-dark-hover:8px 8px 0px #D6DC82;
+}

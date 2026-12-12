@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rebeca | UX Designer e Desenvolvedora Front-End</title>
+<meta name="description" content="UX design e desenvolvimento front-end para produtos digitais. Pesquisa, interface e código no mesmo lugar.">
+<link rel="stylesheet" href="design-system/tokens/fonts.css">
+<link rel="stylesheet" href="design-system/tokens/colors.css">
+<link rel="stylesheet" href="design-system/tokens/typography.css">
+<link rel="stylesheet" href="design-system/tokens/spacing.css">
+<link rel="stylesheet" href="design-system/tokens/shape.css">
+<link rel="stylesheet" href="design-system/tokens/motion.css">
+<link rel="stylesheet" href="design-system/tokens/base.css">
+<link rel="stylesheet" href="design-system/styles.css">
+<link rel="icon" type="image/svg+xml" href="assets/logos/logo-obsidian.svg">
+<link rel="stylesheet" href="css/portfolio.css?v=7">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="design-system/_ds_bundle.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="js/image-slot.js"></script>
+<script src="js/monogram.js"></script>
+<script src="js/assembly.js"></script>
+<script src="js/copy-email.js"></script>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel" src="components/sections-top.jsx"></script>
+<script type="text/babel" src="components/sections-bottom.jsx"></script>
+<script type="text/babel">
+function useMotion(){
+  React.useLayoutEffect(()=>{
+    const gsap=window.gsap;if(!gsap)return;
+    gsap.registerPlugin(window.ScrollTrigger);
+    const mm=gsap.matchMedia();
+    mm.add({desk:'(min-width:768px)',wide:'(min-width:960px)',reduce:'(prefers-reduced-motion: reduce)'},ctx=>{
+      const {desk,wide,reduce}=ctx.conditions;if(reduce)return;
+      const ease='power3.out',d=desk?.7:.4,y=desk?28:12;
+      let stop;
+      if(wide){stop=window.runAssembly&&window.runAssembly(gsap,ctx);}
+      else{const tl=gsap.timeline({defaults:{ease}});
+      tl.from('[data-hero]',{opacity:0,y,duration:d,stagger:.09})
+        .from('[data-hero-art]',{opacity:0,scale:desk?.95:1,y:desk?0:12,duration:d},'<0.15');}
+      gsap.utils.toArray('[data-reveal]').forEach(el=>gsap.from(el,{opacity:0,y,duration:d,ease,scrollTrigger:{trigger:el,start:'top 88%',once:true}}));
+      gsap.utils.toArray('[data-stagger]').forEach(g=>gsap.from(g.children,{opacity:0,y,duration:d,ease,stagger:.09,scrollTrigger:{trigger:g,start:'top 85%',once:true}}));
+      gsap.utils.toArray('[data-scale-group]').forEach(g=>gsap.from(g.children,{opacity:0,scale:desk?.95:1,y:desk?0:12,duration:desk?.8:.4,ease,stagger:.09,scrollTrigger:{trigger:g,start:'top 80%',once:true}}));
+      if(desk){
+        gsap.utils.toArray('[data-parallax]').forEach(el=>gsap.to(el,{yPercent:-15,ease:'none',scrollTrigger:{trigger:el.parentElement,start:'top bottom',end:'bottom top',scrub:1}}));
+        gsap.utils.toArray('[data-spin]').forEach(el=>gsap.to(el,{rotation:360,duration:20,ease:'none',repeat:-1}));
+      }
+      return()=>stop&&stop();
+    });
+    document.fonts&&document.fonts.ready.then(()=>window.ScrollTrigger.refresh());
+    return()=>mm.revert();
+  },[]);
+}
+function useActiveSection(){
+  const [active,setActive]=React.useState('Início');
+  React.useEffect(()=>{
+    let lock=false,idle,raf;
+    const spy=()=>{
+      raf=null;if(lock)return;
+      const line=window.innerHeight*.35;let cur=NAV[0][0];
+      NAV.forEach(([l,id])=>{const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<=line)cur=l;});
+      setActive(cur);
+    };
+    const onScroll=()=>{
+      if(lock){clearTimeout(idle);idle=setTimeout(()=>{lock=false;},160);return;}
+      if(!raf)raf=requestAnimationFrame(spy);
+    };
+    const onGo=e=>{const n=NAV.find(x=>x[1]===e.detail);if(!n)return;setActive(n[0]);lock=true;clearTimeout(idle);idle=setTimeout(()=>{lock=false;},700);};
+    window.addEventListener('scroll',onScroll,{passive:true});
+    window.addEventListener('navgo',onGo);
+    spy();
+    return()=>{window.removeEventListener('scroll',onScroll);window.removeEventListener('navgo',onGo);clearTimeout(idle);};
+  },[]);
+  return active;
+}
+function App(){
+  const active=useActiveSection();
+  const [sched,setSched]=React.useState(false);
+  const [type,setType]=React.useState(TYPES[0]);
+  useMotion();
+  React.useEffect(()=>{const id=location.hash.slice(1);if(id)setTimeout(()=>goTo(id),400);},[]);
+  const openSched=React.useCallback(()=>setSched(true),[]);
+  const toContact=React.useCallback(()=>goTo('contato'),[]);
+  const pick=React.useCallback(t=>{setType(t);goTo('contato');},[]);
+  return <>
+    <a href="#main" className="sr-only">Pular para o conteúdo</a>
+    <Header active={active} onCta={toContact}/>
+    <main id="main">
+      <Hero onSchedule={toContact}/>
+      <StackBar/>
+      <Impact/>
+      <AboutHome/>
+      <Services onPick={pick}/>
+      <Projects onSchedule={toContact}/>
+      <Process/>
+      <FAQ onContact={toContact}/>
+      <Contact type={type} setType={setType}/>
+    </main>
+    <Footer/>
+  </>;
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>

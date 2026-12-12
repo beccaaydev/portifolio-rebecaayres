@@ -1,0 +1,31 @@
+:root{
+/* Base palette */
+--obsidian:#262628;
+--obsidian-soft:#57575C;
+--cream:#FFF6EE;
+--white:#FFFFFF;
+--lavender:#C6C2F2;
+--lime:#D6DC82;
+--cherry:#D86072;
+/* Derived tints (oklch-matched, for subtle fills / hovers only) */
+--lavender-deep:#A9A3EA;
+--lime-deep:#C3CA5C;
+--cherry-deep:#C24B5E;
+--cream-deep:#F5E8DA;
+--obsidian-line:rgba(38,38,40,.14);
+
+/* Semantic */
+--color-bg-base:var(--cream);
+--color-surface-card:var(--white);
+--color-surface-dark:var(--obsidian);
+--color-ink-primary:var(--obsidian);
+--color-text-secondary:var(--obsidian-soft);
+--color-text-inverse:var(--cream);
+--color-primary:var(--lavender);
+--color-secondary:var(--lime);
+--color-accent:var(--cherry);
+--color-accent-hover:var(--cherry-deep);
+--color-border:var(--obsidian);
+--color-divider:var(--obsidian-line);
+--color-focus:var(--cherry);
+}
