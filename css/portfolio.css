@@ -1,5 +1,5 @@
 html{scroll-behavior:auto}
-body{margin:0;background:var(--cream);color:var(--obsidian);font:var(--text-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;background:var(--cream);color:var(--obsidian);font:var(--text-body);-webkit-font-smoothing:antialiased;overflow-x:clip}
 *,*::before,*::after{box-sizing:border-box}
 a{color:var(--obsidian);text-decoration-thickness:2px;text-underline-offset:3px}
 a:hover{color:var(--cherry-deep)}
@@ -31,7 +31,8 @@ h1,h2,h3,p{margin:0;text-wrap:pretty}
 .drawer nav{display:flex;flex-direction:column;gap:8px;margin:32px 0}
 .drawer nav a{font:700 22px/1.1 var(--font-heading);letter-spacing:-0.02em;text-decoration:none;padding:12px 20px;border-radius:var(--radius-pill);border:2px solid transparent;min-height:56px;display:flex;align-items:center}
 .drawer nav a[aria-current="true"]{background:var(--lavender);border:var(--border-ink)}
-@media (max-width:959px){.nav-desktop{display:none}.nav-mobile{display:block}}
+@media (max-width:959px){.nav-desktop{display:none}.nav-mobile{display:block}.site-header{transition:transform .32s cubic-bezier(0.22,1,0.36,1)}.site-header.is-hidden{transform:translateY(-110%)}}
+@media (max-width:959px) and (prefers-reduced-motion:reduce){.site-header{transition:none}}
 
 /* hero */
 .hero{display:grid;grid-template-columns:1fr;gap:48px;padding-top:40px;padding-bottom:64px;align-items:center}

@@ -32,8 +32,14 @@ function Header({active,onCta}){
     window.addEventListener('keydown',k);return()=>window.removeEventListener('keydown',k);
   },[open]);
   const nav=(id)=>{setOpen(false);setTimeout(()=>goTo(id),20);};
+  const [hide,setHide]=React.useState(false);
+  React.useEffect(()=>{let last=window.scrollY,raf;
+    const on=()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=null;const y=window.scrollY,d=y-last;
+      if(y<80)setHide(false);else if(d>8)setHide(true);else if(d<-8)setHide(false);
+      if(Math.abs(d)>8||y<80)last=y;});};
+    window.addEventListener('scroll',on,{passive:true});return()=>window.removeEventListener('scroll',on);},[]);
   const cta=<Button variant="primary" onClick={onCta}>Vamos bater um papo?</Button>;
-  return <header className="site-header">
+  return <header className={"site-header"+(hide&&!open?" is-hidden":"")}>
     <div className="wrap">
       <div className="nav-desktop">
         <NavBar logo={<Wordmark pill/>} links={NAV.map(n=>n[0])} active={active} onNavigate={l=>goTo(NAV.find(n=>n[0]===l)[1])} cta={cta}/>
