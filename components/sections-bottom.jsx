@@ -164,14 +164,15 @@ function Contact({type,setType,onSchedule}){
     setErr(x);if(Object.keys(x).length)return;
     if(e.target.elements._honey&&e.target.elements._honey.value)return;
     setSending(true);setFail(false);
+    const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),15000);
     try{
-      const r=await fetch('https://formsubmit.co/ajax/rvitayres@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+      const r=await fetch('https://formsubmit.co/ajax/rvitayres@gmail.com',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json','Accept':'application/json'},
         body:JSON.stringify({name:f.name,email:f.email,assunto:type,mensagem:f.msg,_subject:'Portfólio: '+type+' · '+f.name,_replyto:f.email,_template:'table',_captcha:'false'})});
       const j=await r.json().catch(()=>({}));
       if(!r.ok||j.success==='false'||j.success===false)throw new Error(j.message||'erro');
       setSent(true);
     }catch(_){setFail(true);}
-    finally{setSending(false);}
+    finally{clearTimeout(to);setSending(false);}
   };
   const up=k=>e=>setF({...f,[k]:e.target.value});
   return <section id="contato" className="wrap" aria-labelledby="contact-title">
