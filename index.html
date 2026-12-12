@@ -24,7 +24,7 @@
 <script src="js/image-slot.js"></script>
 <script src="js/monogram.js"></script>
 <script src="js/assembly.js"></script>
-<script src="js/copy-email.js"></script>
+<script src="js/copy-email.js?v=2"></script>
 </head>
 <body>
 <div id="root"></div>
@@ -38,19 +38,19 @@ function useMotion(){
     const mm=gsap.matchMedia();
     mm.add({desk:'(min-width:768px)',wide:'(min-width:960px)',reduce:'(prefers-reduced-motion: reduce)'},ctx=>{
       const {desk,wide,reduce}=ctx.conditions;if(reduce)return;
-      const ease='power3.out',d=desk?.7:.4,y=desk?28:12;
+      const ease='power3.out',d=desk?.7:.55,y=desk?28:22;
       let stop;
       if(wide){stop=window.runAssembly&&window.runAssembly(gsap,ctx);}
       else{const tl=gsap.timeline({defaults:{ease}});
       tl.from('[data-hero]',{opacity:0,y,duration:d,stagger:.09})
-        .from('[data-hero-art]',{opacity:0,scale:desk?.95:1,y:desk?0:12,duration:d},'<0.15');}
+        .from('[data-hero-art]',{opacity:0,scale:.95,y:desk?0:16,duration:d},'<0.15');}
       gsap.utils.toArray('[data-reveal]').forEach(el=>gsap.from(el,{opacity:0,y,duration:d,ease,scrollTrigger:{trigger:el,start:'top 88%',once:true}}));
       gsap.utils.toArray('[data-stagger]').forEach(g=>gsap.from(g.children,{opacity:0,y,duration:d,ease,stagger:.09,scrollTrigger:{trigger:g,start:'top 85%',once:true}}));
-      gsap.utils.toArray('[data-scale-group]').forEach(g=>gsap.from(g.children,{opacity:0,scale:desk?.95:1,y:desk?0:12,duration:desk?.8:.4,ease,stagger:.09,scrollTrigger:{trigger:g,start:'top 80%',once:true}}));
+      gsap.utils.toArray('[data-scale-group]').forEach(g=>gsap.from(g.children,{opacity:0,scale:.95,y:desk?0:16,duration:desk?.8:.55,ease,stagger:.09,scrollTrigger:{trigger:g,start:'top 80%',once:true}}));
       if(desk){
         gsap.utils.toArray('[data-parallax]').forEach(el=>gsap.to(el,{yPercent:-15,ease:'none',scrollTrigger:{trigger:el.parentElement,start:'top bottom',end:'bottom top',scrub:1}}));
-        gsap.utils.toArray('[data-spin]').forEach(el=>gsap.to(el,{rotation:360,duration:20,ease:'none',repeat:-1}));
       }
+      gsap.utils.toArray('[data-spin]').forEach(el=>gsap.to(el,{rotation:360,duration:20,ease:'none',repeat:-1}));
       return()=>stop&&stop();
     });
     document.fonts&&document.fonts.ready.then(()=>window.ScrollTrigger.refresh());

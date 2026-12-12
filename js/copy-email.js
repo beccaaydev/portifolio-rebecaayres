@@ -1,5 +1,11 @@
-window.CV_URL='assets/cv/Rebeca-Ayres-CV.pdf';
-window.downloadCV=function(){const a=document.createElement('a');a.href=window.CV_URL;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();};
+window.CV_URL='assets/cv/Rebeca-Ayres-CV.pdf?v=2';
+window.IS_TOUCH=matchMedia('(hover:none) and (pointer:coarse)').matches;
+window.downloadCV=function(){if(window.IS_TOUCH){location.href=window.CV_URL;return;}const a=document.createElement('a');a.href=window.CV_URL;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();};
+if(window.IS_TOUCH){
+  const _open=window.open.bind(window);
+  window.open=function(u,t,f){if(u&&(t==='_blank'||!t)){location.href=u;return null;}return _open(u,t,f);};
+  document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[target="_blank"]');if(a)a.removeAttribute('target');},true);
+}
 (function(){
 const EMAIL='rvitayres@gmail.com';
 const msgs=['E-mail copiado! Agora é só colar','Copiado! Tô esperando sua mensagem','Prontinho, tá na sua área de transferência','Copiado! Pode mandar um oi'];
